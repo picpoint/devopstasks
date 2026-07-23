@@ -1,6 +1,10 @@
 import os
 from datetime import date, datetime
-path_to_file = "passwd.txt"
+from pathlib import Path
+from colorama import Fore, Back
+
+
+target_dir = "./Backup_virtual_servers"
 
 def current_date_func():
     current_date = date.today()
@@ -9,9 +13,12 @@ def current_date_func():
 
 def check_exist_file():
     current_date = current_date_func()
-    mtime = os.stat(path_to_file)
-    file_date = datetime.fromtimestamp(mtime.st_mtime).strftime("%Y-%m-%d")
-    return file_date
+
+    for folder in os.listdir(target_dir):
+        if not os.listdir(f"{target_dir}/{folder}"):
+            print(Fore.RED + f"[-]Folder {folder} is empty")
+        else:
+            print(Fore.GREEN + f"[+]Folder {folder} has file!")
 
 
 
