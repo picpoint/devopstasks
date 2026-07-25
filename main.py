@@ -26,9 +26,9 @@ def check_exist_file():
             d2 = time.mktime(time.strptime(current_date, date_format))
             difference_days = int((d2 - d1) / 86400)
             if difference_days > 2:
-                print(Fore.LIGHTRED_EX + f"[-]{full_path, difference_days}")
+                print(Fore.LIGHTRED_EX + f"[-]{full_path} DAY => {difference_days}!!!!")
             else:
-                 print(Fore.LIGHTGREEN_EX + f"[+]{full_path, difference_days}")
+                 print(Fore.LIGHTGREEN_EX + f"[+]{full_path} DAYS => {difference_days}")
 
 
 
